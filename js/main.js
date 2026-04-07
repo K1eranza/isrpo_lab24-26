@@ -47,3 +47,52 @@ function printUser({ name, age, city }) {
 printUserId(user);
 console.log();
 printUser(user);
+
+console.log("Spread для массивов");
+
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+const combined = [...arr1, ...arr2];
+console.log("Объединённый массив:", combined);
+
+const copy = [...arr1, ...arr2];
+console.log("Копия массива:", copy);
+
+const extended = [0, ...arr1, 7, 8];
+console.log("Расширенный массив:", extended);
+
+console.log("Spread для объектов");
+
+const person = {
+  name: "Иван",
+  age: 30,
+};
+
+const address = {
+  city: "Санкт-Петербург",
+  street: "Невский проспект",
+};
+
+const fullInfo = {...person, ...address};
+console.log("Полная информация:", fullInfo);
+
+const personCopy = {...person};
+console.log("Копия объекта:", personCopy)
+
+const updated = { ...person, age: 31, occupation: "Developer"};
+console.log("Обновлённый объект:", updated);
+
+console.log("Rest оператор");
+
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + sum, 0);
+}
+console.log("Сумма1,2,3:", sum(1,2,3));
+console.log("Сумма 1,2,3,4,5", sum(1,2,3,4,5));
+
+const numbers = [10, 20, 30, 40, 50];
+const [first, second, ...rest] = numbers;
+console.log("Первое число:", first);
+console.log("Второе число:", second);
+console.log("Остальные числа:", rest);
